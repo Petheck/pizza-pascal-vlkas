@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzeria Pascal — Vlkas</title>
+<meta name="description" content="Pizzeria Pascal vo Vlkase. Domáce pizze, cestoviny, burgre a rezne. Rozvoz do okolitých obcí. Objednávky na 0940 270 909.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #2B1F18;
+    --espresso-light: #3D2D22;
+    --cream: #F7EFE1;
+    --cream-dark: #EDE2CC;
+    --tomato: #C4432B;
+    --tomato-dark: #A3361F;
+    --olive: #6B7B4D;
+    --honey: #E0A23D;
+    --paper: #FBF6EA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ===== TEXTURE LAYER ===== */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 2rem;
+    background: rgba(43, 31, 24, 0.92);
+    backdrop-filter: blur(6px);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .nav-logo span {
+    color: var(--honey);
+    font-size: 0.65rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream);
+    font-size: 0.92rem;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--tomato);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-call {
+    background: var(--tomato);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.2rem;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 0 var(--tomato-dark);
+  }
+
+  .nav-toggle { display: none; }
+
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .nav-toggle {
+      display: block;
+      color: var(--cream);
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(160deg, var(--espresso) 0%, var(--espresso-light) 55%, #4a3527 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 70px);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,67,43,0.35) 0%, transparent 70%);
+    top: -200px; right: -150px;
+    filter: blur(20px);
+    animation: glow-pulse 6s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 7rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--honey);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--honey);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+    line-height: 1.04;
+    color: var(--cream);
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--tomato);
+    font-weight: 600;
+  }
+
+  .hero p.lead {
+    color: rgba(247,239,225,0.75);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--tomato);
+    color: var(--cream);
+    padding: 0.95rem 1.8rem;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 3px 0 var(--tomato-dark);
+    transition: transform 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1.5px solid rgba(247,239,225,0.35);
+    color: var(--cream);
+    padding: 0.95rem 1.8rem;
+    border-radius: 3px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--honey); background: rgba(255,255,255,0.04); }
+
+  .hero-stamp {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #E8C56B, #C4432B 65%, #8f2e1c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 10px rgba(247,239,225,0.06);
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  .hero-stamp-inner {
+    width: 86%; height: 86%;
+    border-radius: 50%;
+    border: 2px dashed rgba(247,239,225,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+    padding: 1rem;
+  }
+  .hero-stamp-inner .since {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .hero-stamp-inner .name {
+    font-family: 'Fraunces', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin: 0.3rem 0;
+  }
+  .hero-stamp-inner .place {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; padding-top: 6.5rem; }
+    .hero-stamp { max-width: 260px; }
+  }
+
+  /* ===== INFO STRIP ===== */
+  .info-strip {
+    background: var(--paper);
+    border-top: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 1.6rem 2rem;
+  }
+  .info-strip-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .info-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--tomato);
+    margin-top: 2px;
+  }
+  .info-item h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0.2rem;
+  }
+  .info-item p {
+    font-size: 0.85rem;
+    color: #5c5046;
+    line-height: 1.4;
+  }
+  @media (max-width: 900px) {
+    .info-strip-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .info-strip-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1180px; margin: 0 auto; }
+
+  .section-head {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+  .section-eyebrow {
+    color: var(--tomato);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+  .section-head h2 {
+    font-size: clamp(2rem, 3.4vw, 2.8rem);
+    line-height: 1.15;
+  }
+  .section-head h2 em {
+    font-style: italic;
+    color: var(--tomato);
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    background: var(--cream);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #d8b98a, #c4432b 130%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 2px, transparent 2px, transparent 14px);
+  }
+  .about-visual .placeholder-tag {
+    background: rgba(43,31,24,0.55);
+    color: var(--cream);
+    font-size: 0.78rem;
+    padding: 0.6rem 1rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+    border: 1px dashed rgba(247,239,225,0.4);
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #4a3f34;
+    margin-bottom: 1.3rem;
+  }
+
+  .about-badges {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    padding: 0.7rem 1.1rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--olive);
+  }
+
+  @media (max-width: 880px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== MENU ===== */
+  .menu {
+    background: var(--espresso);
+    background-image: radial-gradient(circle at 80% 0%, rgba(196,67,43,0.12), transparent 50%);
+    color: var(--cream);
+    position: relative;
+  }
+  .menu .section-eyebrow { color: var(--honey); }
+  .menu .section-head h2 { color: var(--cream); }
+  .menu .section-head h2 em { color: var(--honey); }
+  .menu .section-head p { color: rgba(247,239,225,0.65); margin-top: 1rem; }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .menu-tab {
+    background: rgba(247,239,225,0.07);
+    border: 1px solid rgba(247,239,225,0.18);
+    color: rgba(247,239,225,0.8);
+    padding: 0.6rem 1.3rem;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .menu-tab.active {
+    background: var(--tomato);
+    border-color: var(--tomato);
+    color: var(--cream);
+  }
+  .menu-tab:hover:not(.active) {
+    border-color: var(--honey);
+    color: var(--honey);
+  }
+
+  .menu-category { display: none; }
+  .menu-category.active { display: block; }
+
+  .menu-category-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--honey);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed rgba(247,239,225,0.2);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .menu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(247,239,225,0.08);
+  }
+  .menu-row-name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .menu-row-name .name {
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+  .menu-row-name .weight {
+    font-size: 0.75rem;
+    color: rgba(247,239,225,0.45);
+  }
+  .menu-row .desc {
+    font-size: 0.83rem;
+    color: rgba(247,239,225,0.5);
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+  .menu-row-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .menu-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(247,239,225,0.2);
+    margin: 0 0.8rem;
+    min-width: 0.5rem;
+  }
+  .menu-price {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--honey);
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+
+  .menu-footnote {
+    margin-top: 2rem;
+    padding: 1.4rem 1.6rem;
+    background: rgba(247,239,225,0.05);
+    border-left: 3px solid var(--tomato);
+    border-radius: 4px;
+    font-size: 0.88rem;
+    color: rgba(247,239,225,0.7);
+    line-height: 1.6;
+  }
+  .menu-footnote strong { color: var(--cream); }
+
+  /* ===== DELIVERY ===== */
+  .delivery { background: var(--cream); }
+  .delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .delivery-card {
+    background: var(--paper);
+    border: 1px solid var(--cream-dark);
+    border-radius: 6px;
+    padding: 2rem 1.8rem;
+    position: relative;
+  }
+  .delivery-card.free { border-color: var(--olive); }
+  .delivery-card .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+  }
+  .delivery-card.free .tag { background: rgba(107,123,77,0.15); color: var(--olive); }
+  .delivery-card.paid .tag { background: rgba(196,67,43,0.12); color: var(--tomato); }
+  .delivery-card.bonus .tag { background: rgba(224,162,61,0.18); color: #9c6c1f; }
+  .delivery-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+  .delivery-card p {
+    font-size: 0.92rem;
+    color: #5c5046;
+    line-height: 1.6;
+  }
+  .delivery-card .price-tag {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--tomato);
+  }
+  .delivery-card.free .price-tag { color: var(--olive); }
+
+  @media (max-width: 900px) {
+    .delivery-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== GALLERY PLACEHOLDER ===== */
+  .gallery { background: var(--espresso); }
+  .gallery .section-head h2 { color: var(--cream); }
+  .gallery .section-eyebrow { color: var(--honey); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .gallery-slot {
+    aspect-ratio: 1;
+    background: rgba(247,239,225,0.05);
+    border: 1.5px dashed rgba(247,239,225,0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: rgba(247,239,225,0.35);
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 1rem;
+  }
+  .gallery-slot .icon { font-size: 1.8rem; opacity: 0.5; }
+  .gallery-slot:nth-child(1), .gallery-slot:nth-child(6) {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  @media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-slot:nth-child(1), .gallery-slot:nth-child(6) { grid-row: span 1; aspect-ratio: 1; }
+  }
+
+  /* ===== CONTACT / MAP ===== */
+  .contact { background: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: stretch;
+  }
+  .contact-card {
+    background: var(--espresso);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 2.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .contact-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1.6rem;
+  }
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact-row .ic { color: var(--honey); font-size: 1.2rem; margin-top: 1px; }
+  .contact-row .lbl { font-size: 0.78rem; color: rgba(247,239,225,0.5); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .contact-row .val { font-size: 1.02rem; font-weight: 500; }
+  .contact-row .val a { color: var(--cream); }
+  .contact-row .val a:hover { color: var(--honey); }
+
+  .hours-table {
+    margin-top: 0.4rem;
+    width: 100%;
+  }
+  .hours-table tr td {
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+  }
+  .hours-table tr td:first-child { color: rgba(247,239,225,0.7); }
+  .hours-table tr td:last-child { text-align: right; font-weight: 600; }
+
+  .map-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 380px;
+    border: 1px solid var(--cream-dark);
+  }
+  .map-wrap iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--espresso);
+    color: rgba(247,239,225,0.55);
+    text-align: center;
+    padding: 2.2rem 2rem;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(247,239,225,0.08);
+  }
+  footer strong { color: var(--cream); }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Pascal <span>Pizzeria</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#rozvoz">Rozvoz</a></li>
+    <li><a href="#galeria">Fotky</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:+421940270909" class="nav-call">📞 Objednať</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">Vlkas · Domáca pizza z pece</span>
+      <h1>Poctivá pizza,<br><em>doma vo Vlkase.</em></h1>
+      <p class="lead">Čerstvé cesto, kvalitné surovine a chuť, na ktorú sa dá spoľahnúť. Pizzeria Pascal varí pre Vlkas a okolité obce už roky — objednajte si telefonicky a donesieme to teplé až k vám.</p>
+      <div class="hero-ctas">
+        <a href="tel:+421940270909" class="btn-primary">📞 0940 270 909</a>
+        <a href="#menu" class="btn-ghost">Pozrieť menu</a>
+      </div>
+    </div>
+    <div class="hero-stamp">
+      <div class="hero-stamp-inner">
+        <span class="since">Pizzeria</span>
+        <span class="name">Pascal</span>
+        <span class="place">Vlkas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-inner">
+    <div class="info-item">
+      <span class="info-icon">🕐</span>
+      <div>
+        <h4>Otváracie hodiny</h4>
+        <p>Ut–Štv, Ne: 13:00–21:00<br>Pi–So: 12:00–22:00</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📍</span>
+      <div>
+        <h4>Adresa</h4>
+        <p>Vlkas 1, 941 44</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🚴</span>
+      <div>
+        <h4>Rozvoz</h4>
+        <p>Hul, Vlkas, Veľká Maňa — zadarmo</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📞</span>
+      <div>
+        <h4>Objednávky</h4>
+        <p>0940 270 909 / 0947 195 131</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="section-inner about-grid">
+    <div class="about-visual">
+      <span class="placeholder-tag">📷 fotka pizze — doplníme</span>
+    </div>
+    <div class="about-text">
+      <span class="section-eyebrow">O nás</span>
+      <h2 style="margin-bottom: 1.2rem;">Pizza, ako si pamätáte z <em style="font-style:italic;color:var(--tomato);">detstva</em></h2>
+      <p>Vo Vlkase varíme pizzu, cestoviny, burgre a ďalšie poctivé jedlá, ktoré poznajú celé okolité obce. Žiadne kompromisy v surovinách, žiadne čakanie naprázdno — len chutné jedlo doručené teplé tam, kde ho potrebujete.</p>
+      <p>Objednávky prijímame telefonicky až do 10 minút pred zatváracou hodinou, takže si pizzu môžete doniesť aj na poslednú chvíľu.</p>
+      <div class="about-badges">
+        <div class="badge"><span class="badge-dot"></span> 18 druhov pizze</div>
+        <div class="badge"><span class="badge-dot"></span> Rozvoz do 7 obcí</div>
+        <div class="badge"><span class="badge-dot"></span> 3+1 pizza zadarmo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow">Naša ponuka</span>
+      <h2>Kompletné <em>menu</em></h2>
+      <p>Všetky ceny aj gramáže nájdete nižšie. Alergény sú vyznačené pri každej položke.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="pizza">🍕 Pizza</button>
+      <button class="menu-tab" data-tab="cestoviny">🍝 Cestoviny &amp; Burgre</button>
+      <button class="menu-tab" data-tab="ostatne">🍗 Ostatné</button>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="menu-category active" id="tab-pizza">
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza syrová</span><span class="weight">600g</span>
+            <div class="desc">Paradajkový základ, mozzarella, údený syr, niva, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">7.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza brokolicová</span><span class="weight">700g</span>
+            <div class="desc">Smotanový základ, brokolica, kuracie mäso, mozzarella, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza mexická</span><span class="weight">750g</span>
+            <div class="desc">Paradajkový základ, šunka, mozzarella, pikantná saláma, fazuľa, kukurica, chilli, olivový olej, bazalka <small>(1,3,7,13)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza hawai</span><span class="weight">650g</span>
+            <div class="desc">Paradajkový základ, šunka, ananás, mozzarella, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza sedliacka</span><span class="weight">750g</span>
+            <div class="desc">Paradajkový základ, šunka, slanina, klobása, vajce, baranie rohy, mozzarella, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza kuracia</span><span class="weight">750g</span>
+            <div class="desc">Paradajkový základ, kuracie mäso, šampiňóny, cibuľa, mozzarella, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza americká</span><span class="weight">800g</span>
+            <div class="desc">Paradajkový základ, šunka, kuracie mäso, slanina, cibuľa, hranolky, kukurica, olivy, mozzarella, olivový olej, bazalka + cesnakový dressing <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">9.00€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza študentská</span><span class="weight">700g</span>
+            <div class="desc">Paradajkový základ, šunka, šampióny, kukurica, olivy, mozzarella, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza zlá žena</span><span class="weight">700g</span>
+            <div class="desc">Smotanový základ, sladké chilli, šunka, kuracie mäso, kukurica, cibuľa, mozzarella, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">9.00€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza kyklop</span><span class="weight">700g</span>
+            <div class="desc">Paradajkový základ, šunka, kukurica, olivy, mozzarella, údený syr, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza Pascal</span><span class="weight">750g</span>
+            <div class="desc">Bryndza, slanina, červená cibuľa, cesnakové kraje, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza makovica</span><span class="weight">800g</span>
+            <div class="desc">Džem, mak, ananás, smotana <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.00€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza – vlastný výber</span>
+            <div class="desc">Paradajkový základ, 3x surovina podľa vlastného výberu, olivový olej, bazalka <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.00€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza štangle</span><span class="weight">500g</span>
+            <div class="desc">Cesnakové / syrové <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">5.00€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Pizza Dragon</span><span class="weight">750g</span>
+            <div class="desc">Paradajkový základ + chilli, mozzarella, syr, jalapeño, suchá saláma, klobása, feferóny <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+      </div>
+      <div class="menu-footnote">
+        🎉 <strong>Akcia:</strong> Pri kúpe 3ks pizze, 4tá je <strong>zadarmo!</strong>
+      </div>
+    </div>
+
+    <!-- CESTOVINY & BURGRE -->
+    <div class="menu-category" id="tab-cestoviny">
+      <div class="menu-category-title">Cestoviny <span style="font-size:0.8rem; opacity:0.6; font-weight:400;">(400g)</span></div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Mexické</span>
+            <div class="desc">Paradajkový základ, kuracie mäso, kukurica, chilli, fazuľa, mozzarella <small>(1,3,13)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.00€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Brokolicové</span>
+            <div class="desc">Smotanový základ, brokolica, kuracie mäso, mozzarella <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.00€</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category-title" style="margin-top: 2rem;">Burgre</div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Hovädzie</span>
+            <div class="desc">Domáca žemľa, hovädzie mäso, syr, zelenina, dresing <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Kuracie</span>
+            <div class="desc">Domáca žemľa, kuracie mäso, syr, zelenina, dresing <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">7.50€</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OSTATNE -->
+    <div class="menu-category" id="tab-ostatne">
+      <div class="menu-category-title">Frizzety</div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Vlastný výber</span>
+            <div class="desc">Sladké chilli, šunka, salám, 3 druhy syra, olivy <small>(1,3,7)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">7.00€</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category-title" style="margin-top: 2rem;">Nugetky <span style="font-size:0.8rem; opacity:0.6; font-weight:400;">(200g) (1,3,7)</span></div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">+ americké zemiaky <span class="weight">160g</span> / hranolky <span class="weight">160g</span></span>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">5.50€</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category-title" style="margin-top: 2rem;">Rezne <span style="font-size:0.8rem; opacity:0.6; font-weight:400;">(200g) (1,3,7)</span></div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Kuracie + americké zemiaky <span class="weight">160g</span>, zelenina</span>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">8.50€</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category-title" style="margin-top: 2rem;">Údené pečené koleno <span style="font-size:0.8rem; opacity:0.6; font-weight:400;">(600g)</span></div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">+ Čalamáda, baranie rohy, feferónky, chren, chlieb 3ks</span>
+            <div class="desc"><small>(1,10,12)</small></div>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">15.00€</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category-title" style="margin-top: 2rem;">Obložené misy</div>
+      <div class="menu-grid">
+        <div class="menu-row">
+          <div class="menu-row-name">
+            <span class="name">Podľa vlastného výberu</span>
+          </div>
+          <div class="menu-row-right"><span class="menu-dots"></span><span class="menu-price">13.00€ / osoba</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-footnote" style="margin-top: 1.5rem;">
+      <strong>Alergény:</strong> 1. Obilniny obsahujúce lepok · 2. Kôrovce · 3. Vajcia · 4. Ryby · 5. Arašidy · 6. Sójové zrná · 7. Mlieko · 8. Orechy · 9. Zeler · 10. Horčica · 11. Sezamové semená · 12. Oxid siričitý a siričitany · 13. Vlčí bôb · 14. Mäkkýše
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="rozvoz">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow">Rozvoz</span>
+      <h2>Donesieme to <em>teplé</em></h2>
+      <p>Objednávky prijímame telefonicky 10 minút pred zatváracou hodinou.</p>
+    </div>
+    <div class="delivery-grid">
+      <div class="delivery-card free">
+        <span class="tag">Zadarmo</span>
+        <h3>Vlkas a okolie</h3>
+        <p>Obec Hul, Vlkas, Veľká Maňa</p>
+        <span class="price-tag">0,00€</span>
+      </div>
+      <div class="delivery-card paid">
+        <span class="tag">Príplatok</span>
+        <h3>Širšie okolie</h3>
+        <p>Podhájska, Trávnica, Dolný Ohaj, Úľany nad Žitavou, Mojzesovo, Šurany, Žitavce, Malá Maňa</p>
+        <span class="price-tag">2,50€</span>
+      </div>
+      <div class="delivery-card bonus">
+        <span class="tag">Akcia</span>
+        <h3>4. pizza zadarmo</h3>
+        <p>Pri objednávke 3 kusov pizze dostanete štvrtú úplne zadarmo. Platí na všetky pizze z menu.</p>
+        <span class="price-tag">3+1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY PLACEHOLDER -->
+<section class="gallery" id="galeria">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow">Z našej kuchyne</span>
+      <h2>Fotky <em>jedál</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+      <div class="gallery-slot"><span class="icon">📷</span>fotka doplníme</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-eyebrow">Kde nás nájdete</span>
+      <h2>Kontakt &amp; <em>otváracie hodiny</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div>
+          <h3>Pizzeria Pascal</h3>
+          <div class="contact-row">
+            <span class="ic">📍</span>
+            <div><div class="lbl">Adresa</div><div class="val">Vlkas 1, 941 44</div></div>
+          </div>
+          <div class="contact-row">
+            <span class="ic">📞</span>
+            <div><div class="lbl">Telefón</div><div class="val"><a href="tel:+421940270909">0940 270 909</a> / <a href="tel:+421947195131">0947 195 131</a></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom: 0.6rem;">Otváracie hodiny</div>
+          <table class="hours-table">
+            <tr><td>Utorok – Streda – Štvrtok</td><td>13:00–21:00</td></tr>
+            <tr><td>Piatok – Sobota</td><td>12:00–22:00</td></tr>
+            <tr><td>Nedeľa</td><td>13:00–21:00</td></tr>
+            <tr><td>Pondelok</td><td>Zatvorené</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.0445444228635!2d18.27655369419073!3d48.125740840471536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476b1d18214c9829%3A0xa246cc04422dc165!2sPizza%20Pascal!5e1!3m2!1ssk!2ssk!4v1782660970347!5m2!1ssk!2ssk" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Pizzeria Pascal</strong> · Vlkas 1, 941 44 · 0940 270 909 / 0947 195 131
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.menu-tab');
+  const categories = document.querySelectorAll('.menu-category');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      categories.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
